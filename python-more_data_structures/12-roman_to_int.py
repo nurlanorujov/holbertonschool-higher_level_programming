@@ -9,7 +9,9 @@ def roman_to_int(roman_string):
     total = 0
     for i in range(len(roman_string)):
         val = roman_dict.get(roman_string[i], 0)
-        if i + 1 < len(roman_string) and val < roman_dict.get(roman_string[i + 1], 0):
+        next_val = (roman_dict.get(roman_string[i + 1], 0)
+                    if i + 1 < len(roman_string) else 0)
+        if val < next_val:
             total -= val
         else:
             total += val
